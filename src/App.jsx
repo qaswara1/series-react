@@ -6,6 +6,15 @@ import { platform, series } from "./data/series.js";
 function App() {
   const [onlyRunning, setOnlyRunning] = useState(false);
   const [sortByYear, setSortByYear] = useState(false);
+  const [savedIds, setSavedIds] = useState([]);
+
+  const toggleSave = (id) => {
+    if (savedIds.includes(id)) {
+      setSavedIds(savedIds.filter((savedId) => savedId !== id));
+    } else {
+      setSavedIds([...savedIds, id]);
+    }
+  };
 
   let shown = onlyRunning ? series.filter((s) => !s.ended) : series;
   if (sortByYear) {
@@ -14,7 +23,11 @@ function App() {
 
   return (
     <>
-      <Header platform={platform} count={series.length} />
+      <Header
+        platform={platform}
+        count={series.length}
+        savedCount={savedIds.length}
+      />
       <main className="page">
         <div className="toolbar">
           <button
@@ -31,7 +44,11 @@ function App() {
           </button>
         </div>
         <h2 className="page__title">הסדרות ({shown.length})</h2>
-        <SeriesList series={shown} />
+        <SeriesList
+          series={shown}
+          savedIds={savedIds}
+          onToggleSave={toggleSave}
+        />
       </main>
     </>
   );
