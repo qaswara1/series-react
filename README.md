@@ -1,16 +1,22 @@
-# React + Vite
+# SeriesHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SeriesHub הוא פרויקט שבניתי ב־React ו־Vite. אפשר לראות בו רשימת סדרות, לשמור סדרות, לפתוח את הפרקים של כל סדרה, לסנן רק סדרות משודרות ולמיין לפי שנה.
 
-Currently, two official plugins are available:
+## הרצה
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    npm install
+    npm run dev
 
-## React Compiler
+## שאלות
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**שאלה 1: למה הכפתור 👍 לא עדכן את המסך, ומה useState עושה אחרת?**
 
-## Expanding the ESLint configuration
+`votes` היה משתנה רגיל, אז הוא כן עלה (ראינו את זה בקונסול), אבל React לא ידע שצריך לצייר את המסך מחדש. וגם בכל פעם שהפונקציה רצה מחדש, `votes` התחיל שוב מ־0. עם `useState` הערך נשמר בין רינדורים, ו־`setVotes` גם משנה אותו וגם אומר ל־React לרנדר מחדש. בגלל זה המספר על הכפתור משתנה.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**שאלה 2: איזה key בחרתי ב־SeriesList ולמה לא index?**
+
+בחרתי ב־`s.id` כי לכל סדרה יש מספר משלה שלא משתנה. עם `index` יש בעיה: כשמסננים או ממיינים, הסדרות משנות מקום, ואז React יכול לחשוב שכרטיס אחד הוא כרטיס אחר. למשל, ה־state של "שמורה" יכול לעבור לסדרה לא נכונה.
+
+**שאלה 3: למה מיינתי עותק ולא את series עצמו?**
+
+הפעולה `sort` משנה את המערך המקורי. לכן עשיתי עותק עם `[...shown]` ומיינתי אותו. אם הייתי ממיין את `series` עצמו, הסדר המקורי היה משתנה, וזה היה יכול להשפיע גם על מקומות אחרים בקוד שמשתמשים במערך הזה.
